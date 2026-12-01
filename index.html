@@ -36,7 +36,7 @@
   <main>
     <section>
       <h1>🎯 동아리 신청 : 동시 신청 막기 보고서</h1>
-      <p>작성자 : <span class="todo">✏️ 닉네임 또는 번호</span></p>
+      <p>작성자 : 21115-정주원</p>
       <a class="btn" href="https://script.google.com/macros/s/AKfycbzT1_VEPGLuey87d4-kOItU2aLubK5rOPe6vUZFXFCBm3LlgxB-Z7rdx57xYQXu4S8khw/exec" target="_blank">내 동아리 신청 서비스 열기</a>
       <p class="note">AI와 함께 만든 동아리 신청 앱으로 실험했다. 앱에는 잠금 켜기/끄기 스위치(USE_LOCK)와, SLOW_MODE일 때만 보이는 🧪 동시 신청 실험 버튼(가짜 학번 29901~29905로 5명이 동시에 신청)이 있다.</p>
     </section>
@@ -46,7 +46,7 @@
       <p>SLOW_MODE(확인과 저장 사이 2초 대기)를 켜고 잠금을 끈 상태(USE_LOCK = false)에서, 정원 3명인 바이트(코딩)에 🧪 실험 버튼으로 5명이 동시에 신청했다. 실험 전에 이미 1명이 신청해 있어서 남은 자리는 2개였다.</p>
       <figure><img src="before.png" alt="잠금을 끄고 실험한 화면"><figcaption>잠금 끈 상태 : 남은 자리 2개인데 5명 모두 성공 → 5 / 3명 · 정원 초과!</figcaption></figure>
       <h3>📝 정리 1</h3>
-      <table><thead><tr><th>질문</th><th>내 답</th></tr></thead><tbody><tr><td>바이트(코딩)의 정원은?</td><td>3명</td></tr><tr><td>시트에 실제로 저장된 인원은?</td><td>남은 자리 2개인데 실험한 5명이 모두 저장됨 (화면에 5 / 3명 · 정원 초과!)</td></tr><tr><td>5명 중 "성공"이 나온 학생 수는?</td><td>5명</td></tr><tr><td>이 문제를 부르는 용어는?</td><td>경쟁 상태 (Race Condition)</td></tr><tr><td>내가 AI에게 보낸 질문</td><td><span class="todo">✏️ 1단계에서 AI에게 실제로 보낸 질문</span></td></tr></tbody></table>
+      <table><thead><tr><th>질문</th><th>내 답</th></tr></thead><tbody><tr><td>바이트(코딩)의 정원은?</td><td>3명</td></tr><tr><td>시트에 실제로 저장된 인원은?</td><td>남은 자리 2개인데 실험한 5명이 모두 저장됨 (화면에 5 / 3명 · 정원 초과!)</td></tr><tr><td>5명 중 "성공"이 나온 학생 수는?</td><td>5명</td></tr><tr><td>이 문제를 부르는 용어는?</td><td>경쟁 상태 (Race Condition)</td></tr><tr><td>내가 AI에게 보낸 질문</td><td>"이걸 왜 해?" (5명이 동시에 신청하는 실험을 왜 하는지 물어봄)</td></tr></tbody></table>
       <div class="q"><b>✏️ 내 말로 설명하기 : 정원이 넘친 이유</b>5명이 거의 동시에 신청해서, 아직 아무도 저장하기 전에 다섯 명 모두 정원을 확인했다. 그래서 모두 같은 인원(1명)을 보고 "자리가 있다"고 판단한 뒤 각자 저장했고, 결국 5명이 다 들어갔다. 실제로 5명 모두 똑같이 "(2/3)"이라는 메시지를 받았다. 확인과 저장 사이의 틈에 다른 사람이 끼어든 것이 문제였다.</div>
       <div class="q"><b>✏️ 생각해 보기 : SLOW_MODE를 false로 바꾸면 이 문제는 사라질까?</b>완전히 사라지지는 않는다. SLOW_MODE를 끄면 확인과 저장 사이의 틈이 짧아질 뿐이라서, 신청이 정말 동시에 몰리면 가끔 같은 일이 생길 수 있다.</div>
     </section>
@@ -54,7 +54,7 @@
     <section>
       <h2>💡 2단계 : 해결 아이디어 먼저 — 코드 없이 생각하기</h2>
       <h3>📝 정리 2</h3>
-      <table><thead><tr><th>질문</th><th>내 답</th></tr></thead><tbody><tr><td>AI에게 묻기 전 내가 생각한 방법</td><td>신청을 한 번에 한 명씩만 처리하도록 줄을 세우면 될 것 같았다.</td></tr><tr><td>AI가 알려 준 해결 방법 (내 말로 요약)</td><td>잠금(Lock)을 걸어서, 한 사람이 확인부터 저장까지 다 끝낼 때까지 다른 사람은 기다리게 한다.</td></tr><tr><td>Apps Script에서 쓰는 기능 이름</td><td>LockService</td></tr><tr><td>내가 AI에게 보낸 질문</td><td><span class="todo">✏️ 2단계에서 AI에게 실제로 보낸 질문</span></td></tr></tbody></table>
+      <table><thead><tr><th>질문</th><th>내 답</th></tr></thead><tbody><tr><td>AI에게 묻기 전 내가 생각한 방법</td><td>신청을 한 번에 한 명씩만 처리하도록 줄을 세우면 될 것 같았다.</td></tr><tr><td>AI가 알려 준 해결 방법 (내 말로 요약)</td><td>잠금(Lock)을 걸어서, 한 사람이 확인부터 저장까지 다 끝낼 때까지 다른 사람은 기다리게 한다.</td></tr><tr><td>Apps Script에서 쓰는 기능 이름</td><td>LockService</td></tr><tr><td>내가 AI에게 보낸 질문</td><td>"여기 코드에 잠금모드가 없는거 아니야?" (잠금이 코드 어디에 들어가는지 물어봄)</td></tr></tbody></table>
       <div class="q"><b>✏️ 내 말로 설명하기 : 잠금(Lock)을 생활 속 비유로</b>화장실 열쇠가 하나뿐인 것처럼, 한 사람이 열쇠를 들고 안에 있는 동안 다른 사람은 밖에서 기다린다. 안에 있던 사람이 나오면서 열쇠를 돌려줘야 다음 사람이 들어갈 수 있다.</div>
       <div class="q"><b>✏️ 생각해 보기 : 어디부터 어디까지 한 사람씩 해야 할까? "저장"만 한 사람씩 하면 안 될까?</b>읽기부터 저장까지 전부 한 사람씩 해야 한다. 저장만 한 사람씩 하면, 이미 다섯 명이 같은 인원을 읽고 "자리가 있다"고 판단한 뒤라서 줄을 서서 저장해도 5명이 다 들어간다.</div>
     </section>
@@ -132,7 +132,7 @@
 
     <section>
       <h2>🖥️ 5단계 : 화면은 믿을 수 있을까?</h2>
-      <table><thead><tr><th>실험</th><th>결과</th></tr></thead><tbody><tr><td>탭 두 개로 같은 학번, 다른 동아리 동시 신청 → 하나만 성공하는가?</td><td><span class="todo">✏️ 실험 결과</span></td></tr><tr><td>탭 A에서 남은 자리가 1개인 동아리를 보는 중에 탭 B가 먼저 신청 → 탭 A에서 신청하면? 화면의 숫자는?</td><td><span class="todo">✏️ 실험 결과</span></td></tr></tbody></table>
+      <table><thead><tr><th>실험</th><th>결과</th></tr></thead><tbody><tr><td>탭 두 개로 같은 학번, 다른 동아리 동시 신청 → 하나만 성공하는가?</td><td>이번에는 시간이 부족해 실험하지 못했다.</td></tr><tr><td>탭 A에서 남은 자리가 1개인 동아리를 보는 중에 탭 B가 먼저 신청 → 탭 A에서 신청하면? 화면의 숫자는?</td><td>이번에는 시간이 부족해 실험하지 못했다.</td></tr></tbody></table>
       <h3>📝 정리 5</h3>
       <ol>
         <li>화면에 보이는 인원 숫자는 언제의 숫자인가요?<br>마지막으로 목록을 불러온 순간의 숫자다. 그 뒤에 다른 사람이 신청한 것은 화면에 바로 반영되지 않는다.</li>
